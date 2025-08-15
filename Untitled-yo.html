@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bolsas Bioplásticas Biodegradables</title>
+  <meta name="description" content="Qué son las bolsas bioplásticas biodegradables, cómo funcionan, usos, ventajas y límites. Sitio web informativo, moderno y responsive." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: #101a31;
+      --text: #e8eefc;
+      --muted: #a7b3d6;
+      --accent: #6ee7b7; /* verde menta */
+      --accent-2: #60a5fa; /* azul suave */
+      --warning: #f59e0b;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --glass: rgba(255,255,255,.06);
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 800px at -10% -10%, #1f2a44 0%, transparent 60%),
+        radial-gradient(1200px 800px at 110% 10%, #153a3a 0%, transparent 60%),
+        linear-gradient(180deg, #0b1220 0%, #0b1220 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a{color: var(--accent)}
+    .container{max-width: var(--maxw); margin: 0 auto; padding: 0 20px}
+
+    /* NAV */
+    .nav{
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(120%) blur(12px);
+      background: linear-gradient(180deg, rgba(11,18,32,.8), rgba(11,18,32,.5));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{display:flex;align-items:center;gap:16px;justify-content:space-between;height:68px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+    .brand-logo{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#0a0f1c; font-weight:800; box-shadow: var(--shadow)}
+    .brand span{font-size:1.05rem}
+    .nav-links{display:flex;gap:14px;flex-wrap:wrap}
+    .nav-links a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--text);font-weight:500;border:1px solid rgba(255,255,255,.08)}
+    .nav-links a:hover{background:var(--glass)}
+
+    /* HERO */
+    .hero{padding:72px 0 40px}
+    .hero-grid{display:grid;grid-template-columns: 1.1fr .9fr;gap:28px;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background: rgba(110,231,183,.12); color:#bff6e2; border:1px solid rgba(110,231,183,.35); font-size:.9rem}
+    h1{font-size:clamp(1.9rem, 4.8vw, 3rem);line-height:1.15;margin:14px 0}
+    .lead{font-size:clamp(1rem, 2.2vw, 1.15rem); color: var(--muted)}
+    .cta{margin-top:22px; display:flex; gap:12px; flex-wrap:wrap}
+    .btn{padding:12px 18px;border-radius:14px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#0b1220}
+    .btn-ghost{background: transparent; color: var(--text); border:1px solid rgba(255,255,255,.1)}
+    .hero-card{background: var(--glass); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow)}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+    .metric{background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); padding:16px; border-radius:14px; text-align:center}
+    .metric h3{margin:0;font-size:1.3rem}
+    .metric p{margin:6px 0 0; color: var(--muted); font-size:.9rem}
+
+    .card{background: var(--glass);border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding:24px; box-shadow: var(--shadow)}
+    .grid{display:grid;gap:20px}
+
+    /* SECTIONS */
+    section{padding:56px 0}
+    section h2{font-size:clamp(1.4rem, 3.2vw, 2.1rem); margin:0 0 14px}
+    .two{grid-template-columns: repeat(2, minmax(0, 1fr))}
+    .three{grid-template-columns: repeat(3, minmax(0, 1fr))}
+
+    /* TIMELINE */
+    .timeline{position:relative;padding-left:22px}
+    .timeline:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(var(--accent),var(--accent-2))}
+    .timeline-item{position:relative;margin:14px 0;padding-left:10px}
+    .timeline-item:before{content:"";position:absolute;left:-2px;top:8px;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+
+    /* FAQ */
+    details{background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:14px}
+    summary{cursor:pointer;font-weight:600}
+
+    /* FOOTER */
+    footer{padding:40px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.08)}
+
+    /* RESPONSIVE */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      .three{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">Bio</div>
+        <span>Bolsas Bioplásticas</span>
+      </div>
+      <div class="nav-links" role="navigation" aria-label="Secciones del sitio">
+        <a href="#que-es">¿Qué es?</a>
+        <a href="#como-funciona">¿Cómo funciona?</a>
+        <a href="#usos">Usos</a>
+        <a href="#ventajas">Ventajas & límites</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge" aria-label="Etiqueta descriptiva">♻︎ Eco • Biodegradable • Compostable</span>
+        <h1>Bolsa bioplástica <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">biodegradable</span> — bonita, clara y útil</h1>
+        <p class="lead">Aprende en minutos qué es, cómo funciona, para qué sirve y qué límites tiene. Un recurso didáctico para clases, emprendimientos y proyectos sostenibles.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#que-es">Empezar ahora</a>
+          <a class="btn btn-ghost" href="#descarga" id="btnDescargar">hola</a>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <h3>≤ 6 meses</h3>
+            <p>En compostaje industrial</p>
+          </div>
+          <div class="metric">
+            <h3>Materias primas</h3>
+            <p>Maíz, yuca, caña, celulosa</p>
+          </div>
+          <div class="metric">
+            <h3>Menos petróleo</h3>
+            <p>Origen renovable</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <svg viewBox="0 0 600 420" width="100%" height="100%" role="img" aria-label="Ilustración de bolsa bioplástica">
+          <defs>
+            <linearGradient id="bag" x1="0" x2="1">
+              <stop offset="0%" stop-color="#6ee7b7"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <rect x="0" y="0" width="600" height="420" rx="22" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)" />
+          <g transform="translate(80,40)" filter="url(#glow)">
+            <path d="M120 0 h120 a30 30 0 0 1 30 30 v40 h40 a30 30 0 0 1 30 30 v210 a40 40 0 0 1 -40 40 H70 a40 40 0 0 1 -40 -40 V100 a30 30 0 0 1 30 -30 h40 V30 A30 30 0 0 1 130 0z" fill="url(#bag)" opacity=".85"/>
+            <text x="130" y="170" font-size="36" font-weight="800" fill="#0b1220">BIO</text>
+            <text x="130" y="208" font-size="16" fill="#0b1220">100% Compostable</text>
+          </g>
+          <g opacity=".6">
+            <circle cx="520" cy="80" r="6" fill="#6ee7b7"/>
+            <circle cx="540" cy="110" r="4" fill="#60a5fa"/>
+            <circle cx="560" cy="90" r="3" fill="#6ee7b7"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="que-es">
+      <div class="container grid two">
+        <div class="card">
+          <h2>¿Qué es una bolsa bioplástica biodegradable?</h2>
+          <p><strong>Bioplástico</strong> es un material similar al plástico, pero derivado de <em>fuentes renovables</em> como almidón de maíz o yuca, caña de azúcar y celulosa. Una bolsa <strong>biodegradable</strong> puede ser descompuesta por microorganismos hasta convertirse en dióxido de carbono (CO₂), agua y biomasa, sin dejar fragmentos tóxicos persistentes.</p>
+          <div class="timeline" aria-label="Puntos clave">
+            <div class="timeline-item"><strong>Origen</strong>: materias primas vegetales.</div>
+            <div class="timeline-item"><strong>Fin de vida</strong>: degradación biológica en condiciones adecuadas.</div>
+            <div class="timeline-item"><strong>Meta</strong>: reducir residuos plásticos y el uso de petróleo.</div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Biodegradable vs. Compostable</h2>
+          <p><strong>Biodegradable</strong>: se degrada con la acción microbiana; el <em>tiempo</em> y las <em>condiciones</em> pueden variar. <strong>Compostable</strong>: cumple normas (p. ej., EN 13432) y se descompone en un compost sin tóxicos en un plazo definido (habitualmente &lt; 6 meses en instalaciones industriales).</p>
+          <ul>
+            <li>En casa: compostaje doméstico requiere más tiempo y temperatura variable.</li>
+            <li>En relleno sanitario: la falta de oxígeno puede frenar la degradación.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="container grid two">
+        <div class="card">
+          <h2>¿Cómo funciona?</h2>
+          <ol>
+            <li><strong>Polímeros de origen biológico</strong>: cadenas más susceptibles a la hidrólisis y azimilación microbiana.</li>
+            <li><strong>Condiciones</strong>: humedad, oxígeno y temperatura aceleran la descomposición.</li>
+            <li><strong>Resultado</strong>: CO₂, agua y biomasa estable, sin microplásticos persistentes.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h2>Buenas prácticas</h2>
+          <ul>
+            <li>Usa las bolsas para <strong>orgánicos</strong> y llévalas a <strong>compostaje</strong> cuando sea posible.</li>
+            <li>Evita mezclarlas con plásticos convencionales en el reciclaje.</li>
+            <li>Almacénalas lejos del sol y el calor para conservar su vida útil.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="usos">
+      <div class="container">
+        <h2>Usos recomendados</h2>
+        <div class="grid three">
+          <div class="card">
+            <h3>Compras y delivery</h3>
+            <p>Alternativa de menor impacto para bolsas de un solo uso en comercios y envíos.</p>
+          </div>
+          <div class="card">
+            <h3>Residuos orgánicos</h3>
+            <p>Perfectas para recolectar restos de comida y jardín destinados a compost.</p>
+          </div>
+          <div class="card">
+            <h3>Empaque ligero</h3>
+            <p>Fundas para frutas, panadería y productos frescos, con buena transparencia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ventajas">
+      <div class="container grid two">
+        <div class="card">
+          <h2>Ventajas</h2>
+          <ul>
+            <li>Menor huella de carbono al usar recursos renovables.</li>
+            <li>Se integran en cadenas de <strong>compostaje</strong> adecuadas.</li>
+            <li>Mejor percepción de marca y cumplimiento de normativas.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Límites</h2>
+          <ul>
+            <li>Si se desechan en rellenos sanitarios sin oxígeno, la degradación es lenta.</li>
+            <li>No sustituye a reducir y reusar: es parte de una solución más amplia.</li>
+            <li>Debe evitarse su mezcla con reciclaje de PET/PE tradicional.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container grid two">
+        <div class="card">
+          <h2>Preguntas frecuentes</h2>
+          <details>
+            <summary>¿Cuánto tardan en degradarse?</summary>
+            <p>Depende del entorno. En compostaje industrial suelen degradarse en &lt; 6 meses; al aire libre o en vertederos puede tomar mucho más.</p>
+          </details>
+          <details>
+            <summary>¿Son seguras para alimentos?</summary>
+            <p>Muchas lo son, siempre que el fabricante lo especifique y cuenten con certificaciones de contacto con alimentos.</p>
+          </details>
+          <details>
+            <summary>¿Se pueden reciclar?</summary>
+            <p>Generalmente no junto con plásticos convencionales. Lo ideal es compostarlas o gestionarlas por separado.</p>
+          </details>
+        </div>
+        <div class="card">
+          <h2>Ficha rápida</h2>
+          <ul>
+            <li><strong>Materiales típicos:</strong> PLA, PHA, almidón modificado.</li>
+            <li><strong>Temperatura de servicio:</strong> baja a media; evita altas temperaturas.</li>
+            <li><strong>Almacenamiento:</strong> fresco, seco y sin sol directo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container grid two">
+        <div class="card">
+          
+          </form>
+        </div>
+       
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> Biobolsa — Hecho con ♥ para un futuro más limpio.</small>
+    </div>
+  </footer>
+
+ 
+  </script>
+</body>
+</html>
